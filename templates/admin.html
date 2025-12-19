@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1 class="h1">Admin Panel</h1>
+  <p class="muted">Buradan yazıları silebilirsin.</p>
+
+  <h2 class="h2">Yazılar</h2>
+  <div class="grid">
+    {% for e in entries %}
+      <article class="card">
+        <div class="card-head">
+          <div class="name">{{ e["name"] }}</div>
+          <div class="date">{{ e["created_at"] }}</div>
+        </div>
+        <div class="msg">{{ e["message"] }}</div>
+
+        <form method="post" action="{{ url_for('admin_delete', entry_id=e['id']) }}">
+          <button class="danger" type="submit" onclick="return confirm('Silinsin mi?')">Sil</button>
+        </form>
+      </article>
+    {% endfor %}
+  </div>
+{% endblock %}

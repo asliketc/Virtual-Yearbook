@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1 class="h1">Yıllığa Yaz ✍️</h1>
+  <p class="muted">
+    Bu sayfa yanlış kişilere gitmesin diye küçük bir “anahtar” ile korunuyor.
+    (Şifreyi WhatsApp grubunda / story’de bulacaksın.)
+  </p>
+
+  <form method="post" class="form">
+    <label>
+      🎓 Yıllık anahtarı
+      <input name="group_password" type="password" placeholder="Gruptaki şifre" required />
+    </label>
+
+    <label>
+      Ad Soyad
+      <input name="name" placeholder="Aslı Kuterdem" required />
+    </label>
+
+    <label>
+      Yıllık Yazın
+      <textarea name="message" placeholder="Conductor’a notum şudur..." maxlength="800" required></textarea>
+    </label>
+
+    <button class="btn" type="submit">Kaydet</button>
+  </form>
+
+  <div class="tip">
+    İpucu: Ad Soyad şeklinde yazarsan ben de kim olduğunu anlarım 🫡
+  </div>
+{% endblock %}

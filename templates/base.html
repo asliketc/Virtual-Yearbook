@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ title or "Virtual Yıllık" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="{{ url_for('index') }}">📘 Virtual Yıllık</a>
+      <nav class="nav">
+        <a href="{{ url_for('write_get') }}">Yazı yaz</a>
+        {% if session.get('is_admin') %}
+          <a href="{{ url_for('admin_panel') }}">Admin</a>
+          <form method="post" action="{{ url_for('admin_logout') }}" class="inline">
+            <button class="linkbtn" type="submit">Çıkış</button>
+          </form>
+        {% else %}
+          <a href="/admin/login">Admin giriş</a>
+
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flashes">
+          {% for cat, msg in messages %}
+            <div class="flash {{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="wrap footer">
+    <span>Made with mild chaos ✨</span>
+  </footer>
+</body>
+</html>
